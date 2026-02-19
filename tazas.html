@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tazas - Semilla Consciente</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#F9E1E1', /* primary-pink */
+                            dark: '#801616', /* title-brown */
+                            red: '#E04848', /* accent-red */
+                            nav: '#F4C3C2',
+                            green: '#92ECAC', /* nav-green */
+                            greenhover: '#76DA95',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://kit.fontawesome.com/0a469f0b31.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="bg-brand-bg font-sans text-gray-900 leading-relaxed">
+    <!-- ==================== CABECERA ==================== -->
+    <header class="bg-brand-bg py-8">
+        <div class="container mx-auto px-4 flex justify-center items-center gap-4">
+            <!-- Logotipo (Visible en Tablet/Desktop) -->
+            <div
+                class="hidden md:flex items-center justify-center w-16 h-16 bg-brand-dark border-2 border-brand-dark rounded-full overflow-hidden text-white transition hover:scale-105 shadow-md">
+                <img src="img/logo.png" alt="Logo Semilla Consciente" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Título -->
+            <h1
+                class="font-heading font-extrabold text-2xl md:text-3xl lg:text-4xl text-brand-dark text-center px-4 bg-red-100/50 rounded-lg py-2">
+                Semilla Consciente
+            </h1>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+    <nav class="bg-brand-nav sticky top-0 z-50 shadow-sm py-2">
+        <div class="container mx-auto px-4 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+
+            <!-- Buscador (Izquierda) -->
+            <form
+                class="flex items-center flex-grow md:flex-grow-0 md:w-40 lg:w-auto lg:max-w-sm bg-red-100 border-2 border-brand-dark rounded-lg overflow-hidden transition-opacity">
+                <input type="text" placeholder="Buscar..."
+                    class="flex-1 px-3 py-1.5 bg-transparent outline-none placeholder-brand-dark/70 text-sm font-medium w-full">
+                <button type="submit" class="p-1.5 hover:scale-110 transition text-brand-dark">🔍</button>
+            </form>
+
+            <!-- Checkbox Hack para menú -->
+            <input type="checkbox" id="menu-toggle" class="hidden peer">
+
+            <!-- Hamburger Button (Derecha en móvil) -->
+            <label for="menu-toggle"
+                class="md:hidden cursor-pointer text-2xl text-brand-dark border-2 border-brand-dark rounded p-1 px-3 hover:bg-brand-green transition ml-2">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <!-- Enlaces de navegación (Derecha en desktop, Debajo en móvil) -->
+            <ul
+                class="nav-links hidden peer-checked:flex md:flex flex-col md:flex-row gap-2 w-full md:w-auto mt-2 md:mt-0 transition-all">
+                <li><a href="index.html"
+                        class="flex items-center gap-1 px-3 py-2 md:px-2 lg:px-3 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">🏠
+                        Home</a></li>
+                <li><a href="biblioteca.html"
+                        class="flex items-center gap-1 px-3 py-2 md:px-2 lg:px-3 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">Tu
+                        librería</a></li>
+                <li><a href="tienda.html"
+                        class="flex items-center gap-1 px-3 py-2 md:px-2 lg:px-3 bg-green-400 hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1 ring-2 ring-brand-dark/20">Comprar</a>
+                </li>
+                <li><a href="#"
+                        class="flex items-center gap-1 px-3 py-2 md:px-2 lg:px-3 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">👤
+                        Registro</a></li>
+                <li><a href="carrito.html"
+                        class="flex items-center gap-1 px-3 py-2 md:px-2 lg:px-3 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">🛒
+                        Carrito</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="bg-brand-green py-8 text-center mb-8">
+        <h2 class="font-heading font-extrabold text-4xl text-brand-dark uppercase tracking-widest">TAZAS</h2>
+    </section>
+
+    <!-- ==================== CONTENIDO ==================== -->
+    <main class="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+        <!-- SIDEBAR -->
+        <aside class="col-span-1 h-fit bg-red-200/50 p-6 rounded-2xl shadow-md lg:sticky lg:top-32">
+            <h2 class="font-heading font-bold text-lg text-brand-dark mb-4 border-b-2 border-brand-dark/20 pb-2">
+                CATEGORÍAS</h2>
+            <ul class="space-y-2">
+                <li><a href="tienda.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/60 hover:text-brand-red transition font-medium text-gray-700"><span
+                            class="text-xl">🛍️</span> Todos los productos</a></li>
+                <li><a href="biblioteca.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/60 hover:text-brand-red transition font-medium text-gray-700"><span
+                            class="text-xl">📚</span> Libros</a></li>
+                <li><a href="tazas.html"
+                        class="flex items-center gap-3 p-3 rounded-lg bg-white/60 hover:bg-brand-red hover:text-white transition font-bold text-brand-dark shadow-sm ring-1 ring-brand-dark/10"><span
+                            class="text-xl">☕</span> Tazas</a></li>
+                <li><a href="bolsas.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/60 hover:text-brand-red transition font-medium text-gray-700"><span
+                            class="text-xl">👜</span> Bolsas</a></li>
+                <li><a href="otros.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/60 hover:text-brand-red transition font-medium text-gray-700"><span
+                            class="text-xl">⭐</span> Otros</a></li>
+            </ul>
+        </aside>
+
+        <!-- GRID -->
+        <section class="col-span-1 lg:col-span-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                <!-- Producto 9: Taza 1 -->
+                <article
+                    class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition flex flex-col p-4 border border-red-100">
+                    <div class="mb-3">
+                        <h3
+                            class="font-heading font-bold text-brand-dark text-center text-sm min-h-[40px] flex items-center justify-center">
+                            Taza Momento Presente</h3>
+                        <span
+                            class="block text-center text-[10px] font-bold text-brand-dark bg-yellow-300 px-2 py-0.5 rounded-full w-fit mx-auto mt-1">NUEVO</span>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg overflow-hidden h-48 mb-3 border border-brand-dark/10 p-4 flex items-center justify-center">
+                        <img src="img/taza1.png" alt="Taza 1" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <p class="text-xs text-gray-600 mb-3 text-center line-clamp-3">Taza diseñada especialmente para
+                            tus momentos de mindfulness.</p>
+                        <div>
+                            <span
+                                class="block text-center font-bold text-xl text-green-600 bg-green-100 rounded py-1 mb-2">18,90
+                                €</span>
+                            <button
+                                class="cart-btn btn-add-cart w-full bg-brand-red text-white font-bold text-sm py-2 rounded transition hover:bg-brand-dark shadow-sm active:scale-95"
+                                data-title="Taza Momento Presente" data-price="18.90" data-img="img/taza1.png"
+                                data-desc="Taza de mindfulness y conciencia plena.">
+                                Añadir al carrito
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 10: Taza 2 -->
+                <article
+                    class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition flex flex-col p-4 border border-red-100">
+                    <div class="mb-3">
+                        <h3
+                            class="font-heading font-bold text-brand-dark text-center text-sm min-h-[40px] flex items-center justify-center">
+                            Taza Gratitud Diaria</h3>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg overflow-hidden h-48 mb-3 border border-brand-dark/10 p-4 flex items-center justify-center">
+                        <img src="img/taza2.png" alt="Taza 2" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <p class="text-xs text-gray-600 mb-3 text-center line-clamp-3">Comienza tu día agradeciendo con
+                            esta taza de cerámica.</p>
+                        <div>
+                            <span
+                                class="block text-center font-bold text-xl text-green-600 bg-green-100 rounded py-1 mb-2">21,50
+                                €</span>
+                            <button
+                                class="cart-btn btn-add-cart w-full bg-brand-red text-white font-bold text-sm py-2 rounded transition hover:bg-brand-dark shadow-sm active:scale-95"
+                                data-title="Taza Gratitud Diaria" data-price="21.50" data-img="img/taza2.png"
+                                data-desc="Comienza tu día agradeciendo.">
+                                Añadir al carrito
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 11: Taza 3 -->
+                <article
+                    class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition flex flex-col p-4 border border-red-100">
+                    <div class="mb-3">
+                        <h3
+                            class="font-heading font-bold text-brand-dark text-center text-sm min-h-[40px] flex items-center justify-center">
+                            Taza Autoestima Sana</h3>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg overflow-hidden h-48 mb-3 border border-brand-dark/10 p-4 flex items-center justify-center">
+                        <img src="img/taza3.png" alt="Taza 3" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <p class="text-xs text-gray-600 mb-3 text-center line-clamp-3">Lleva tus afirmaciones favoritas
+                            a tu café diario.</p>
+                        <div>
+                            <span
+                                class="block text-center font-bold text-xl text-green-600 bg-green-100 rounded py-1 mb-2">19,95
+                                €</span>
+                            <button
+                                class="cart-btn btn-add-cart w-full bg-brand-red text-white font-bold text-sm py-2 rounded transition hover:bg-brand-dark shadow-sm active:scale-95"
+                                data-title="Taza Autoestima Sana" data-price="19.95" data-img="img/taza3.png"
+                                data-desc="Afirmaciones diarias en tu café.">
+                                Añadir al carrito
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 12: Taza 4 -->
+                <article
+                    class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition flex flex-col p-4 border border-red-100">
+                    <div class="mb-3">
+                        <h3
+                            class="font-heading font-bold text-brand-dark text-center text-sm min-h-[40px] flex items-center justify-center">
+                            Taza Conexión Humana</h3>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg overflow-hidden h-48 mb-3 border border-brand-dark/10 p-4 flex items-center justify-center">
+                        <img src="img/taza4.png" alt="Taza 4" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <p class="text-xs text-gray-600 mb-3 text-center line-clamp-3">Diseñada para compartir momentos
+                            especiales.</p>
+                        <div>
+                            <span
+                                class="block text-center font-bold text-xl text-green-600 bg-green-100 rounded py-1 mb-2">22,00
+                                €</span>
+                            <button
+                                class="cart-btn btn-add-cart w-full bg-brand-red text-white font-bold text-sm py-2 rounded transition hover:bg-brand-dark shadow-sm active:scale-95"
+                                data-title="Taza Conexión Humana" data-price="22.00" data-img="img/taza4.png"
+                                data-desc="Profundiza en tus vínculos emocionales.">
+                                Añadir al carrito
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="bg-white/40 mt-16 py-8">
+        <div
+            class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4 lg:gap-8">
+
+            <!-- Columna 1: Enlaces de interés (Desktop: Izquierda) -->
+            <div
+                class="order-2 md:order-1 bg-red-200/80 px-8 md:px-4 lg:px-8 py-2 rounded-full text-brand-dark font-medium text-sm md:text-xs lg:text-sm flex items-center gap-2 shadow-sm whitespace-nowrap">
+                <i class="fa-solid fa-circle-info"></i>
+                <a href="#privacy" class="hover:underline hover:text-red-800">Política de datos</a>
+                <span>|</span>
+                <a href="#cookies" class="hover:underline hover:text-red-800">Cookies</a>
+            </div>
+
+            <!-- Columna 2: Copyright (Desktop: Centro) -->
+            <div class="order-3 md:order-2 text-center">
+                <div
+                    class="bg-red-200/80 px-8 md:px-4 lg:px-8 py-2 rounded-full text-brand-dark font-medium text-sm md:text-xs lg:text-sm shadow-sm whitespace-nowrap">
+                    <p class="m-0">Copyright: Andrés Martínez Martínez</p>
+                </div>
+            </div>
+
+            <!-- Columna 3: Redes Sociales (Desktop: Derecha) -->
+            <div
+                class="order-1 md:order-3 flex gap-6 md:gap-4 lg:gap-6 text-2xl md:text-xl lg:text-2xl text-brand-dark">
+                <a href="https://www.instagram.com/" title="Instagram"
+                    class="hover:text-red-600 hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/" title="Facebook"
+                    class="hover:text-red-600 hover:scale-110 transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#phone" title="Teléfono" class="hover:text-red-600 hover:scale-110 transition"><i
+                        class="fa-solid fa-phone"></i></a>
+                <a href="#smile" title="Sonríe" class="hover:text-red-600 hover:scale-110 transition"><i
+                        class="fa-regular fa-face-smile"></i></a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="cart.js"></script>
+</body>
+
+</html>

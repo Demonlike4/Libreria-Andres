@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semilla Consciente - Tu librería de desarrollo personal</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#F9E1E1', /* primary-pink */
+                            dark: '#801616', /* title-brown */
+                            red: '#E04848', /* accent-red */
+                            nav: '#F4C3C2',
+                            green: '#92ECAC', /* nav-green */
+                            greenhover: '#76DA95',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Montserrat para títulos y Lato para cuerpo -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/0a469f0b31.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="bg-brand-bg font-sans text-gray-900 leading-relaxed">
+    <!-- ==================== CABECERA ==================== -->
+    <header class="bg-brand-bg py-8">
+        <div class="container mx-auto px-4 flex justify-center items-center gap-4">
+            <!-- Logotipo (Visible en Tablet/Desktop) -->
+            <div
+                class="hidden md:flex items-center justify-center w-16 h-16 bg-brand-dark border-2 border-brand-dark rounded-full overflow-hidden text-white transition hover:scale-105 shadow-md">
+                <img src="img/logo.png" alt="Logo Semilla Consciente" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Título -->
+            <h1
+                class="font-heading font-extrabold text-2xl md:text-3xl lg:text-4xl text-brand-dark text-center px-4 bg-red-100/50 rounded-lg py-2">
+                Semilla Consciente
+            </h1>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+    <nav class="bg-brand-nav sticky top-0 z-50 shadow-sm py-2">
+        <div class="container mx-auto px-4 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+
+            <!-- Buscador (Izquierda) -->
+            <form
+                class="flex items-center flex-grow md:flex-grow-0 md:w-40 lg:w-auto lg:max-w-sm bg-red-100 border-2 border-brand-dark rounded-lg overflow-hidden transition-opacity">
+                <input type="text" placeholder="Buscar..."
+                    class="flex-1 px-3 py-1.5 bg-transparent outline-none placeholder-brand-dark/70 text-sm font-medium w-full">
+                <button type="submit" class="p-1.5 hover:scale-110 transition text-brand-dark">🔍</button>
+            </form>
+
+            <!-- Checkbox Hack para menú -->
+            <input type="checkbox" id="menu-toggle" class="hidden peer">
+
+            <!-- Hamburger Button (Derecha en móvil) -->
+            <label for="menu-toggle"
+                class="md:hidden cursor-pointer text-2xl text-brand-dark border-2 border-brand-dark rounded p-1 px-3 hover:bg-brand-green transition ml-2">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <!-- Enlaces de navegación (Derecha en desktop, Debajo en móvil) -->
+            <ul
+                class="nav-links hidden peer-checked:flex md:flex flex-col md:flex-row gap-2 w-full md:w-auto mt-2 md:mt-0 transition-all">
+                <li><a href="index.html"
+                        class="flex items-center gap-1 px-3 md:px-2 lg:px-3 py-2 bg-green-400 hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1 ring-2 ring-brand-dark/20">🏠
+                        Home</a></li>
+                <li><a href="biblioteca.html"
+                        class="flex items-center gap-1 px-3 md:px-2 lg:px-3 py-2 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">Tu
+                        librería</a></li>
+                <li><a href="tienda.html"
+                        class="flex items-center gap-1 px-3 md:px-2 lg:px-3 py-2 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">Comprar</a>
+                </li>
+                <li><a href="#"
+                        class="flex items-center gap-1 px-3 md:px-2 lg:px-3 py-2 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">👤
+                        Registro</a></li>
+                <li><a href="carrito.html"
+                        class="flex items-center gap-1 px-3 md:px-2 lg:px-3 py-2 bg-brand-green hover:bg-brand-greenhover text-gray-900 font-heading font-bold text-sm md:text-xs lg:text-sm whitespace-nowrap rounded-md shadow-sm transition hover:-translate-y-1">🛒
+                        Carrito</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="container mx-auto px-4 py-12 space-y-16">
+
+        <!-- SECCIÓN 1: PRESENTACIÓN (Hero + Novedades) -->
+        <!-- Estructura: 3 Columnas en Desktop, 1 en Mobile -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Columna 1: Introducción -->
+            <article class="bg-white p-6 rounded-2xl shadow-lg flex flex-col hover:shadow-xl transition h-full">
+                <div class="flex-1 mb-6">
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                        ¿Cansado de leer libros de autoayuda que prometen mucho pero no entregan resultados? Nosotros
+                        tampoco. Por eso creamos Semilla Consciente - una librería especializada donde cada libro está
+                        cuidadosamente seleccionado para la práctica y transformación con un libro. Todos tienen reseñas
+                        100% positivas.
+                    </p>
+                </div>
+                <div class="mt-auto flex justify-center">
+                    <img src="img/des.png" alt="Logo Desarrollo"
+                        class="w-full max-w-[250px] object-cover border-4 border-brand-red/50 rounded-2xl shadow-sm transition hover:-translate-y-1">
+                </div>
+            </article>
+
+            <!-- Columna 2: Bienvenida Central -->
+            <article
+                class="bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-2xl shadow-lg flex flex-col items-center justify-center text-center border-2 border-white hover:shadow-xl transition h-full">
+                <h2 class="font-heading font-bold text-xl text-brand-dark mb-6">BIENVENIDO A TU JARDIN INTERIOR</h2>
+                <p class="italic text-gray-600">"Cada libro es una semilla de transformación, página a página, un
+                    crecimiento. Cada idea, la que espera a germinar para potenciarse a tu propia versión"</p>
+            </article>
+
+            <!-- Columna 3: Libros Destacados (Novedades) -->
+            <article class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition h-full">
+                <h3
+                    class="font-heading text-lg text-brand-dark font-bold text-center border-b-2 border-brand-red pb-3 mb-6">
+                    LIBROS QUE TRANSFORMAN VIDAS</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Mini Cards de Libros -->
+                    <div class="text-center group">
+                        <div class="text-2xl mb-1">📖</div>
+                        <h4
+                            class="font-heading text-xs font-bold text-brand-dark mb-2 h-8 flex items-center justify-center">
+                            Hábitos atómicos</h4>
+                        <div class="border-2 border-brand-dark rounded-md overflow-hidden mb-2">
+                            <img src="img/1.png" alt="Hábitos atómicos"
+                                class="w-full h-28 object-cover group-hover:scale-105 transition">
+                        </div>
+                        <button
+                            class="w-full btn-add-cart bg-brand-red text-white font-heading font-bold text-xs py-2 rounded shadow-md hover:bg-brand-dark transition transform active:scale-95"
+                            data-title="Hábitos atómicos" data-price="13.98" data-img="img/1.png"
+                            data-desc="Pequeños cambios para una vida extraordinaria.">
+                            Añadir
+                        </button>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="text-2xl mb-1">📖</div>
+                        <h4
+                            class="font-heading text-xs font-bold text-brand-dark mb-2 h-8 flex items-center justify-center">
+                            Mindfulness Diario</h4>
+                        <div class="border-2 border-brand-dark rounded-md overflow-hidden mb-2">
+                            <img src="img/2.png" alt="Mindfulness Diario"
+                                class="w-full h-28 object-cover group-hover:scale-105 transition">
+                        </div>
+                        <button
+                            class="w-full btn-add-cart bg-brand-red text-white font-heading font-bold text-xs py-2 rounded shadow-md hover:bg-brand-dark transition transform active:scale-95"
+                            data-title="Mindfulness Diario" data-price="11.78" data-img="img/2.png"
+                            data-desc="Prácticas para la atención plena.">
+                            Añadir
+                        </button>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="text-2xl mb-1">📖</div>
+                        <h4
+                            class="font-heading text-xs font-bold text-brand-dark mb-2 h-8 flex items-center justify-center">
+                            Autoestima Sana</h4>
+                        <div class="border-2 border-brand-dark rounded-md overflow-hidden mb-2">
+                            <img src="img/3.png" alt="Autoestima Sana"
+                                class="w-full h-28 object-cover group-hover:scale-105 transition">
+                        </div>
+                        <button
+                            class="w-full btn-add-cart bg-brand-red text-white font-heading font-bold text-xs py-2 rounded shadow-md hover:bg-brand-dark transition transform active:scale-95"
+                            data-title="Libro Autoestima Sana" data-price="23.05" data-img="img/3.png"
+                            data-desc="Pilar central de la psicología.">
+                            Añadir
+                        </button>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="text-2xl mb-1">📖</div>
+                        <h4
+                            class="font-heading text-xs font-bold text-brand-dark mb-2 h-8 flex items-center justify-center">
+                            Construye</h4>
+                        <div class="border-2 border-brand-dark rounded-md overflow-hidden mb-2">
+                            <img src="img/4.png" alt="Construye"
+                                class="w-full h-28 object-cover group-hover:scale-105 transition">
+                        </div>
+                        <button
+                            class="w-full btn-add-cart bg-brand-red text-white font-heading font-bold text-xs py-2 rounded shadow-md hover:bg-brand-dark transition transform active:scale-95"
+                            data-title="Relaciones Saludables" data-price="18.48" data-img="img/4.png"
+                            data-desc="Crear vínculos emocionales duraderos.">
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- SECCIÓN 2: TALLERES Y EVENTOS -->
+        <section class="bg-white p-8 rounded-3xl shadow-lg">
+            <h2
+                class="font-heading text-2xl md:text-3xl text-brand-dark font-bold text-center mb-8 pb-4 border-b-2 border-brand-red inline-block w-full">
+                TALLERES Y EVENTOS</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Taller 1 -->
+                <article
+                    class="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition hover:-translate-y-1">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/5.png" alt="Meditación"
+                            class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300">
+                            <h3 class="text-2xl font-bold mb-2">MEDITACIÓN</h3>
+                            <p class="font-medium">CALMA TU MENTE</p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-bg text-brand-dark font-bold text-center py-3 text-sm">
+                        MEDITACIÓN - GUIADA - GRATUITO
+                    </div>
+                </article>
+
+                <!-- Taller 2 -->
+                <article
+                    class="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition hover:-translate-y-1">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/6.png" alt="Journaling Terapéutico"
+                            class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300">
+                            <h3 class="text-2xl font-bold mb-2">JOURNALING</h3>
+                            <p class="font-medium">TERAPÉUTICO</p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-bg text-brand-dark font-bold text-center py-3 text-sm">
+                        JOURNALING TERAPÉUTICO
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: TIENDAS FÍSICAS -->
+        <section class="max-w-6xl mx-auto">
+            <div class="bg-rose-200/50 rounded-3xl p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Columna Izquierda: Grid de 4 Tiendas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Madrid -->
+                    <article class="bg-red-50 p-4 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                        <h3 class="font-heading font-bold text-brand-dark text-lg mb-1">Madrid - Flagship</h3>
+                        <p class="text-sm text-gray-700">Calle Serrano, 45</p>
+                        <p class="text-sm text-gray-700 mb-2">28001 Madrid</p>
+                        <img src="img/ubi1.png" alt="Ubicación Madrid"
+                            class="w-full h-24 object-cover rounded-lg border-2 border-brand-dark">
+                    </article>
+
+                    <!-- Barcelona -->
+                    <article class="bg-red-50 p-4 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                        <h3 class="font-heading font-bold text-brand-dark text-lg mb-1">Barcelona</h3>
+                        <p class="text-sm text-gray-700">Paseo de Gracia, 89</p>
+                        <p class="text-sm text-gray-700 mb-2">08008 Barcelona</p>
+                        <img src="img/ubi2.png" alt="Ubicación Barcelona"
+                            class="w-full h-24 object-cover rounded-lg border-2 border-brand-dark">
+                    </article>
+
+                    <!-- Valencia -->
+                    <article class="bg-red-50 p-4 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                        <h3 class="font-heading font-bold text-brand-dark text-lg mb-1">Valencia</h3>
+                        <p class="text-sm text-gray-700">Avenida Blasco, 125</p>
+                        <p class="text-sm text-gray-700 mb-2">46022 Valencia</p>
+                        <img src="img/ubi3.png" alt="Ubicación Valencia"
+                            class="w-full h-24 object-cover rounded-lg border-2 border-brand-dark">
+                    </article>
+
+                    <!-- Sevilla -->
+                    <article class="bg-red-50 p-4 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                        <h3 class="font-heading font-bold text-brand-dark text-lg mb-1">Sevilla</h3>
+                        <p class="text-sm text-gray-700">Calle Betis, 28</p>
+                        <p class="text-sm text-gray-700 mb-2">41010 Sevilla</p>
+                        <img src="img/ubi4.png" alt="Ubicación Sevilla"
+                            class="w-full h-24 object-cover rounded-lg border-2 border-brand-dark">
+                    </article>
+                </div>
+
+                <!-- Columna Derecha: Título e Imagen Grande -->
+                <div class="h-full flex flex-col gap-6">
+                    <div class="bg-red-100 p-8 rounded-2xl text-center shadow-sm">
+                        <h2 class="font-heading font-extrabold text-3xl text-brand-dark tracking-wide uppercase">TIENDAS
+                            FÍSICAS</h2>
+                    </div>
+                    <div class="flex-1 overflow-hidden rounded-2xl border-4 border-brand-dark shadow-lg h-80 lg:h-auto">
+                        <img src="img/ubis.png" alt="Mapa Tiendas Físicas" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="bg-white/40 mt-16 py-8">
+        <div
+            class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4 lg:gap-8">
+
+            <!-- Columna 1: Enlaces de interés (Desktop: Izquierda) -->
+            <div
+                class="order-2 md:order-1 bg-red-200/80 px-8 md:px-4 lg:px-8 py-2 rounded-full text-brand-dark font-medium text-sm md:text-xs lg:text-sm flex items-center gap-2 shadow-sm whitespace-nowrap">
+                <i class="fa-solid fa-circle-info"></i>
+                <a href="#privacy" class="hover:underline hover:text-red-800">Política de datos</a>
+                <span>|</span>
+                <a href="#cookies" class="hover:underline hover:text-red-800">Cookies</a>
+            </div>
+
+            <!-- Columna 2: Copyright (Desktop: Centro) -->
+            <div class="order-3 md:order-2 text-center">
+                <div
+                    class="bg-red-200/80 px-8 md:px-4 lg:px-8 py-2 rounded-full text-brand-dark font-medium text-sm md:text-xs lg:text-sm shadow-sm whitespace-nowrap">
+                    <p class="m-0">Copyright: Andrés Martínez Martínez</p>
+                </div>
+            </div>
+
+            <!-- Columna 3: Redes Sociales (Desktop: Derecha) -->
+            <div
+                class="order-1 md:order-3 flex gap-6 md:gap-4 lg:gap-6 text-2xl md:text-xl lg:text-2xl text-brand-dark">
+                <a href="https://www.instagram.com/" title="Instagram"
+                    class="hover:text-red-600 hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/" title="Facebook"
+                    class="hover:text-red-600 hover:scale-110 transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#phone" title="Teléfono" class="hover:text-red-600 hover:scale-110 transition"><i
+                        class="fa-solid fa-phone"></i></a>
+                <a href="#smile" title="Sonríe" class="hover:text-red-600 hover:scale-110 transition"><i
+                        class="fa-regular fa-face-smile"></i></a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="cart.js"></script>

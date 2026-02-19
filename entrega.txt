@@ -1,0 +1,48 @@
+# Práctica: Adaptación de "Mi Librería" a Tailwind CSS
+
+Este documento confirma que se ha realizado la refactorización completa del proyecto "Mi Librería" utilizando Tailwind CSS, siguiendo estrictamente la metodología Mobile First.
+
+## Cambios Realizados
+
+1.  **Tecnología**:
+    *   Se ha integrado Tailwind CSS v3.x mediante CDN en todas las páginas HTML.
+    *   Se ha configurado `tailwind.config` dentro del `<script>` en el `<head>` para mantener los colores corporativos personalizados (`brand-bg`, `brand-nav`, `brand-dark`, etc.) y las tipografías (Montserrat y Lato).
+
+2.  **Estructura Semántica (HTML5)**:
+    *   Se han utilizado etiquetas semánticas: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`.
+    *   Se ha eliminado la dependencia del archivo `style.css` original, reemplazando todos los estilos por clases de utilidad de Tailwind.
+
+3.  **Diseño Responsivo (Mobile First)**:
+    *   **Navegación**:
+        *   **Móvil**: Menú oculto (hamburger), buscador al final.
+        *   **Tablet**: Menú visible en columna, buscador debajo.
+        *   **Desktop**: Menú horizontal completo, buscador a la izquierda, enlaces a la derecha.
+    *   **Página Principal (`index.html`)**:
+        *   Secciones dispuestas verticalmente en móvil, rejilla de 2 columnas en tablet y 3 columnas en desktop.
+        *   Implementación de Grid para la sección de tiendas físicas.
+    *   **Tienda (`tienda.html`) y Categorías**:
+        *   Layout con Sidebar (25%) y Grid de Productos (75%) en desktop.
+        *   En móvil, el sidebar aparece arriba y los productos debajo.
+        *   La rejilla de productos escala de 1 columna (móvil) a 2-3 (tablet) y 4 (desktop).
+
+4.  **Componentes**:
+    *   **Tarjetas**: Rediseñadas con Tailwind (sombras, bordes redondeados, hover effects).
+    *   **Botones**: Estilos consistentes con estados hover/active.
+
+## Archivos Modificados
+*   `index.html`
+*   `tienda.html`
+*   `biblioteca.html`
+*   `tazas.html`
+*   `carrito.html`
+*   `cart.js` (Actualizado para generar HTML con clases de Tailwind dinámicamente)
+
+## Instrucciones para GitHub
+Para completar la entrega:
+1.  Inicializa un repositorio git en esta carpeta: `git init`
+2.  Añade todos los archivos: `git add .`
+3.  Haz un commit: `git commit -m "Refactorización a Tailwind CSS Mobile First"`
+4.  Sube el código a tu repositorio remoto de GitHub.
+5.  Copia el enlace de tu repositorio aquí.
+
+[ESPACIO PARA ENLACE DEL REPOSITORIO]
